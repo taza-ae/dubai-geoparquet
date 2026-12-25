@@ -4,6 +4,8 @@
 
 # Dubai's coastline and islands as GeoParquet
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25637059.svg)](https://doi.org/10.5281/zenodo.25637059)
+
 The shorelines of [dubai-coastline](https://github.com/taza-ae/dubai-coastline) and the island outlines of
 [dubai-islands](https://github.com/taza-ae/dubai-islands) in three GeoParquet 1.1 files, ready to query over HTTPS
 from DuckDB, GeoPandas or QGIS. Nothing is measured again here: every geometry is the source's own, vertex for vertex.
@@ -11,6 +13,8 @@ from DuckDB, GeoPandas or QGIS. Nothing is measured again here: every geometry i
 **[File list and examples](https://taza-ae.github.io/dubai-geoparquet/)** ·
 [coastline](https://taza-ae.github.io/dubai-geoparquet/data/dubai_coastline_1984_2026.parquet) · [islands](https://taza-ae.github.io/dubai-geoparquet/data/dubai_reclaimed_islands_2026.parquet) ·
 [zones](https://taza-ae.github.io/dubai-geoparquet/data/dubai_coastline_zones.parquet) · [How to credit](#how-to-credit)
+
+**Also on:** [Zenodo](https://doi.org/10.5281/zenodo.25637059)
 
 ## What is in the files
 
@@ -90,6 +94,19 @@ python3 scripts/verify_geoparquet.py --coastline ../dubai-coastline --islands ..
 Apps, websites, AI products and articles that use these files: please show this line, with the link to taza.ae.
 
 > Source: Taza (https://taza.ae), dubai-geoparquet
+
+In a paper, please cite the DOI: https://doi.org/10.5281/zenodo.25637059
+
+```bibtex
+@misc{taza_dubai_geoparquet,
+  author       = {{Taza}},
+  title        = {Dubai's coastline and islands as GeoParquet},
+  year         = {2026},
+  howpublished = {\url{https://github.com/taza-ae/dubai-geoparquet}},
+  doi          = {10.5281/zenodo.25637059},
+  note         = {Source: Taza (https://taza.ae), dubai-geoparquet}
+}
+```
 
 Add the satellite credits: *Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus
 Sentinel data (2017-2026).* Nothing else is asked beyond the licence.
