@@ -1,6 +1,6 @@
 # dubai-geoparquet
 
-> Dubai's shoreline for every year from 1984 to 2026 (no clear satellite picture exists for 1985), the outlines in 2026 of 16 man-made islands and reclaimed shores, and the 11 measurement zones of the coastline dataset, as three GeoParquet 1.1 files. The geometries are those of taza-ae/dubai-coastline and taza-ae/dubai-islands, traced from Landsat (USGS) and Sentinel-2 (Copernicus) pictures by Taza (https://taza.ae). Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+> Dubai's shoreline for every year from 1984 to 2026 (no clear satellite picture exists for 1985), the outlines in 2026 of 16 man-made islands and reclaimed shores, and the 11 measurement zones of the coastline dataset, as three GeoParquet 1.1 files. The geometries are those of taza-ae/dubai-coastline and taza-ae/dubai-islands, traced from Landsat (USGS) and Sentinel-2 (Copernicus) pictures by Taza (https://taza.ae). Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 
 Credit line: Source: Taza (https://taza.ae), dubai-geoparquet. Please link to https://taza.ae when you use or quote it.
 Licence: data and text CC BY 4.0; code MIT. Landsat imagery courtesy of the U.S. Geological Survey; contains modified Copernicus Sentinel data (2017-2026).
