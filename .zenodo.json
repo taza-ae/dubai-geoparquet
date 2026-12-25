@@ -1,0 +1,52 @@
+{
+  "title": "Dubai's coastline and islands as GeoParquet",
+  "upload_type": "dataset",
+  "description": "<p>Three GeoParquet 1.1 files: the shoreline of Dubai for every year from 1984 to 2026 except 1985 (no clear satellite picture exists for that year), the outlines in 2026 of 16 man-made islands and reclaimed shores with their measured areas, and the 11 measurement zones of the coastline dataset.</p><p>The geometries are those of <a href=\"https://github.com/taza-ae/dubai-coastline\">dubai-coastline</a> and <a href=\"https://github.com/taza-ae/dubai-islands\">dubai-islands</a>, vertex for vertex, traced by Taza from Landsat and Sentinel-2 pictures. This edition only changes the container, so that the files can be queried over HTTPS from DuckDB, GeoPandas or QGIS. Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data (2017-2026).</p><p><a href=\"https://taza.ae/\">Taza</a> is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.</p>",
+  "creators": [
+    {
+      "name": "Taza"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "Dubai",
+    "UAE",
+    "coastline",
+    "land reclamation",
+    "artificial islands",
+    "GeoParquet",
+    "DuckDB",
+    "Landsat",
+    "Sentinel-2",
+    "open geodata"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://taza-ae.github.io/dubai-geoparquet/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/taza-ae/dubai-coastline",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://github.com/taza-ae/dubai-islands",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://taza.ae/open-data/",
+      "relation": "isPartOf",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/taza-ae",
+      "relation": "isPartOf",
+      "resource_type": "other"
+    }
+  ]
+}

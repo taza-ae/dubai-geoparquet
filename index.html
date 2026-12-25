@@ -1,56 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dubai Coastline &amp; Reclaimed Islands — GeoParquet 1.1 Open Datasets (Taza)</title>
-  <meta name="description" content="Cloud-native GeoParquet 1.1.0 open datasets of Dubai's annual coastline (1984–2026), coastal reclamation zones, and 16 named reclaimed islands. Query directly with DuckDB Spatial or GeoPandas.">
-  <style>
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f8fafc; color:#0f172a; line-height:1.6; }
-    main { max-width:980px; margin:0 auto; padding:32px 20px 56px; }
-    .tag { display:inline-block; background:#dbeafe; color:#1e40af; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px; }
-    .panel { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin:18px 0; }
-    table { width:100%; border-collapse:collapse; font-size:14px; }
-    th, td { padding:10px; border-bottom:1px solid #e2e8f0; text-align:left; }
-    thead th { background:#f1f5f9; }
-    pre { background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; }
-    a { color:#1d4ed8; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai's coastline and islands as GeoParquet</title>
+<meta name="description" content="Dubai's shoreline year by year since 1984 and the outlines of its man-made islands as three GeoParquet 1.1 files, ready to query over HTTPS from DuckDB or GeoPandas.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://taza-ae.github.io/dubai-geoparquet/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dubai's coastline and islands as GeoParquet">
+<meta property="og:description" content="Dubai's shoreline year by year since 1984 and the outlines of its man-made islands as three GeoParquet 1.1 files, ready to query over HTTPS from DuckDB or GeoPandas.">
+<meta property="og:url" content="https://taza-ae.github.io/dubai-geoparquet/">
+<meta property="og:image" content="https://raw.githubusercontent.com/taza-ae/dubai-geoparquet/main/.github/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#0f2a3d;--ink2:#4a5b68;--line:#dde4ea;--bg:#f7fafb;--card:#fff;--a:#257de0;--b:#f47230;--c:#00b894;--warn:#fff6e5;--warnl:#f2a600;--code:#eef3f6}
+@media (prefers-color-scheme:dark){:root{--ink:#e8f0f5;--ink2:#a9b8c3;--line:#2a3a46;--bg:#0c1820;--card:#12222d;--a:#5aa0f0;--b:#ff8a50;--c:#3cc3a0;--warn:#2b2412;--warnl:#f5bb3a;--code:#1a2c38}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;line-height:1.25;margin:.3em 0 .35em}
+h2{font-size:1.08rem;margin:0 0 .5em}
+.lead{color:var(--ink2);margin:0 0 14px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.warn{background:var(--warn);border:1px solid var(--warnl);border-inline-start:4px solid var(--warnl);border-radius:10px;padding:12px 16px;margin:12px 0}
+.warn p{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.btn{display:inline-block;background:var(--a);color:#fff;padding:10px 16px;border-radius:9px;text-decoration:none;font-weight:600}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.nums b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+.nums span{font-size:.82rem;color:var(--ink2)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--ink2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px 14px;border-radius:10px;overflow-x:auto;font-size:.82rem;line-height:1.5;margin:8px 0 0}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.muted{color:var(--ink2);font-size:.86rem}
+a{color:var(--a);overflow-wrap:anywhere}
+ul{padding-inline-start:20px;margin:.3em 0}
+.file{padding:10px 0;border-bottom:1px solid var(--line)}
+.file a code{font-size:.92rem}
+footer{margin-top:24px;font-size:.85rem;color:var(--ink2)}
+.tzbar{background:linear-gradient(180deg,rgb(16,42,82),rgb(9,74,104));padding:12px 16px}
+.tzbar div{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tzbar img{height:26px;width:auto;display:block}
+.tzbar a.l{color:#cfe8ee;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;white-space:nowrap}
+.tzbar a.l:hover{text-decoration:underline}
+</style>
 </head>
 <body>
+<header class="tzbar"><div><a href="https://taza.ae/" aria-label="taza.ae, the free map of Dubai homes"><img src="img/taza-wordmark.png" alt="taza.ae" width="156" height="26"></a><a class="l" href="https://taza.ae/open-data/">Open data and tools</a></div></header>
 <main>
-  <span class="tag">GeoParquet 1.1.0 · WKB + BBox Covering · CC BY 4.0</span>
-  <h1>Dubai Coastline &amp; Reclaimed Islands (GeoParquet 1.1)</h1>
-  <p>Cloud-native <strong>GeoParquet 1.1.0</strong> distribution of Dubai's satellite-derived annual coastline (1984–2026, 42 epochs from Landsat 5/7/8/9 &amp; Sentinel-2), coastal reclamation zones, and 16 named reclaimed islands. Published by <a href="https://taza.ae/open-data/dubai-coastline/">Taza Open Data</a>.</p>
+<h1>Dubai's coastline and islands as GeoParquet</h1>
+<p class="lead">The shorelines of <a href="https://github.com/taza-ae/dubai-coastline">dubai-coastline</a> and the island outlines of <a href="https://github.com/taza-ae/dubai-islands">dubai-islands</a> in three GeoParquet 1.1 files, ready to query over HTTPS. Nothing is measured again here: every geometry is the source's own, vertex for vertex.</p>
+<div class="card"><h2>The files</h2>
+<div class="file"><a href="data/dubai_coastline_1984_2026.parquet"><code>dubai_coastline_1984_2026.parquet</code></a><div class="muted">42 rows · MultiLineString · 2.6 MB</div><div>The shoreline of one year, 1984 to 2026 (none for 1985: no clear satellite picture exists)</div></div>
+<div class="file"><a href="data/dubai_reclaimed_islands_2026.parquet"><code>dubai_reclaimed_islands_2026.parquet</code></a><div class="muted">16 rows · MultiPolygon, Polygon · 244 KB</div><div>The outline in 2026 of one island or reclaimed shore, with names, measured area, first year seen and status</div></div>
+<div class="file"><a href="data/dubai_coastline_zones.parquet"><code>dubai_coastline_zones.parquet</code></a><div class="muted">11 rows · Polygon · 5 KB</div><div>A measurement zone: a hand-drawn frame around one project, not an outline of land</div></div>
+<p class="muted">WKB geometry, WGS 84 with longitude first (OGC:CRS84), Zstandard compression, a <code>bbox</code> covering column. A plain list of the files with columns and bounding boxes: <a href="data/catalog.json">catalog.json</a> (not a STAC catalogue).</p></div>
+<div class="card"><h2>Query it from DuckDB</h2>
+<pre><code>INSTALL spatial; LOAD spatial;
 
-  <div class="panel">
-    <h2 style="margin-top:0;font-size:1.15rem;">Direct GeoParquet 1.1 Downloads</h2>
-    <table>
-      <thead>
-        <tr><th>File</th><th>Features</th><th>Geometry Type</th><th>Size (Zstd)</th><th>WGS 84 BBox</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><a href="./data/dubai_coastline_1984_2026.parquet"><code>dubai_coastline_1984_2026.parquet</code></a></td><td>42</td><td>MultiLineString</td><td>6518.2 KB</td><td><code>[54.881506, 24.913485, 55.389909, 25.366669]</code></td></tr><tr><td><a href="./data/dubai_coastline_zones.parquet"><code>dubai_coastline_zones.parquet</code></a></td><td>11</td><td>Polygon</td><td>5.1 KB</td><td><code>[54.945, 24.966, 55.345, 25.362]</code></td></tr><tr><td><a href="./data/dubai_reclaimed_islands_2026.parquet"><code>dubai_reclaimed_islands_2026.parquet</code></a></td><td>16</td><td>MultiPolygon, Polygon</td><td>33.8 KB</td><td><code>[54.95222, 24.96984, 55.34504, 25.35952]</code></td></tr>
-      </tbody>
-    </table>
-    <p style="font-size:13px;color:#475569;margin-bottom:0;">Metadata catalog: <a href="./data/catalog.json">catalog.json</a> · Original GeoJSON &amp; methodology: <a href="https://taza.ae/open-data/dubai-coastline/">taza.ae/open-data/dubai-coastline/</a> &amp; <a href="https://github.com/taza-ae/dubai-coastline">github.com/taza-ae/dubai-coastline</a>.</p>
-  </div>
-
-  <div class="panel">
-    <h2 style="margin-top:0;font-size:1.15rem;">Query Directly over HTTPS with DuckDB Spatial</h2>
-    <pre><code>INSTALL spatial; LOAD spatial;
-INSTALL httpfs;  LOAD httpfs;
-
-SELECT name_en, name_ar, area_km2, first_year_seen
+SELECT name_en, area_km2, first_year_seen
 FROM read_parquet('https://taza-ae.github.io/dubai-geoparquet/data/dubai_reclaimed_islands_2026.parquet')
 ORDER BY area_km2 DESC;
 
-SELECT year, source, scenes, resolution_m, ST_Length_Spheroid(geometry) AS length_m
+-- the shoreline of two years, cut to a box around Palm Jumeirah
+SELECT year, source, ST_AsGeoJSON(ST_Intersection(geometry, ST_MakeEnvelope(55.10, 25.09, 55.16, 25.15))) AS line
 FROM read_parquet('https://taza-ae.github.io/dubai-geoparquet/data/dubai_coastline_1984_2026.parquet')
-ORDER BY year;</code></pre>
-  </div>
-
-  <p style="font-size:13px;color:#64748b;">Maintained by <a href="https://taza.ae/">Taza</a> (<a href="mailto:info@taza.ae">info@taza.ae</a>) · Repository: <a href="https://github.com/taza-ae/dubai-geoparquet">github.com/taza-ae/dubai-geoparquet</a> · CC BY 4.0.</p>
+WHERE year IN (2000, 2026);</code></pre>
+<p class="muted">For areas and lengths in metres, project first: <code>ST_Transform(geometry, 'OGC:CRS84', 'EPSG:32640')</code>. DuckDB's <code>ST_Area_Spheroid</code> and <code>ST_Length_Spheroid</code> expect latitude first and give wrong figures on these files unless the coordinates are flipped.</p></div>
+<div class="card"><h2>Or from Python</h2>
+<pre><code>import geopandas as gpd
+coast = gpd.read_parquet("https://taza-ae.github.io/dubai-geoparquet/data/dubai_coastline_1984_2026.parquet")
+coast[coast.year.isin([1984, 2026])].plot(column="year")</code></pre></div>
+<div class="card"><h2>Read before you use it</h2>
+<ul><li>The line changes kind in 2017, from Landsat at 30 m to Sentinel-2 at 10 m. Do not compare the length of the line between years.</li><li>Areas count every dry pixel, beaches and breakwaters included, so they are larger than developers' land figures.</li><li>The sources lead: land added per year, the satellite scenes used and the method are in <a href="https://github.com/taza-ae/dubai-coastline">dubai-coastline</a> and <a href="https://github.com/taza-ae/dubai-islands">dubai-islands</a>.</li></ul></div>
+<div class="card muted"><b>Sources and licence.</b> Traced by Taza from satellite pictures. Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data (2017-2026). Data and text: CC BY 4.0. Files, scripts and checks: <a href="https://github.com/taza-ae/dubai-geoparquet">github.com/taza-ae/dubai-geoparquet</a>. See also <a href="https://taza.ae/research/how-dubai-built-its-coast/">how Dubai built its coast</a>.</div>
+<footer>Made by <a href="https://taza.ae/">Taza</a>, a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. <a href="https://taza.ae/open-data/">All open data and tools</a>. Source line for reuse: <i>Source: Taza (https://taza.ae), dubai-geoparquet</i>.</footer>
 </main>
 </body>
 </html>

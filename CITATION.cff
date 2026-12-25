@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Source: Taza (https://taza.ae), dubai-geoparquet. Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data (2017-2026). If you use these files in an app, website or AI product, please link to https://taza.ae."
+type: dataset
+title: "Dubai's coastline and islands as GeoParquet"
+abstract: >-
+  Three GeoParquet 1.1 files: the shoreline of Dubai for every year from 1984 to 2026 except 1985, the outlines in
+  2026 of 16 man-made islands and reclaimed shores with their measured areas, and the 11 measurement zones of the
+  coastline dataset. The geometries are those of taza-ae/dubai-coastline and taza-ae/dubai-islands, vertex for vertex,
+  traced by Taza from Landsat (USGS) and Sentinel-2 (Copernicus) pictures; this edition only changes the container,
+  so that the files can be queried over HTTPS from DuckDB, GeoPandas or QGIS.
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+    email: "info@taza.ae"
+version: "1.0.0"
+date-released: "2026-12-25"
+url: "https://taza.ae/"
+repository-code: "https://github.com/taza-ae/dubai-geoparquet"
+keywords:
+  - Dubai
+  - coastline
+  - land reclamation
+  - artificial islands
+  - GeoParquet
+  - DuckDB
+  - Landsat
+  - Sentinel-2
+  - open geodata

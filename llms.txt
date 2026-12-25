@@ -1,0 +1,24 @@
+# dubai-geoparquet
+
+> Dubai's shoreline for every year from 1984 to 2026 (no clear satellite picture exists for 1985), the outlines in 2026 of 16 man-made islands and reclaimed shores, and the 11 measurement zones of the coastline dataset, as three GeoParquet 1.1 files. The geometries are those of taza-ae/dubai-coastline and taza-ae/dubai-islands, traced from Landsat (USGS) and Sentinel-2 (Copernicus) pictures by Taza (https://taza.ae). Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+
+Credit line: Source: Taza (https://taza.ae), dubai-geoparquet. Please link to https://taza.ae when you use or quote it.
+Licence: data and text CC BY 4.0; code MIT. Landsat imagery courtesy of the U.S. Geological Survey; contains modified Copernicus Sentinel data (2017-2026).
+
+- Format: WKB geometry, WGS 84 with longitude first (OGC:CRS84), Zstandard, a bbox covering column.
+- Coastline: 42 rows, one MultiLineString per year; Landsat at 30 m to 2016, Sentinel-2 at 10 m from 2017.
+- Islands: 16 rows; area_km2 is dry land in 2026 that was sea in 1984, on Sentinel-2 at 10 m (Palm Jebel Ali 16.67, Dubai Islands 15.35, Palm Jumeirah 7.79, The World 6.87).
+- Zones are hand-drawn measurement frames, not outlines of land.
+- Do not compare shoreline length between years. For areas in metres project to EPSG:32640.
+
+## Files
+- [dubai_coastline_1984_2026.parquet](https://taza-ae.github.io/dubai-geoparquet/data/dubai_coastline_1984_2026.parquet)
+- [dubai_reclaimed_islands_2026.parquet](https://taza-ae.github.io/dubai-geoparquet/data/dubai_reclaimed_islands_2026.parquet)
+- [dubai_coastline_zones.parquet](https://taza-ae.github.io/dubai-geoparquet/data/dubai_coastline_zones.parquet)
+- [catalog.json](https://taza-ae.github.io/dubai-geoparquet/data/catalog.json): a plain list of the files
+
+## More
+- [Dubai's coastline, method and land added per year](https://github.com/taza-ae/dubai-coastline)
+- [Dubai's islands, dates and areas](https://github.com/taza-ae/dubai-islands)
+- [Taza map of Dubai home prices and rents](https://taza.ae/)
+- [All open data and tools from Taza](https://taza.ae/open-data/)
