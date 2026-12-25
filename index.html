@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dubai Coastline &amp; Reclaimed Islands — GeoParquet 1.1 Open Datasets (Taza)</title>
+  <meta name="description" content="Cloud-native GeoParquet 1.1.0 open datasets of Dubai's annual coastline (1984–2026), coastal reclamation zones, and 16 named reclaimed islands. Query directly with DuckDB Spatial or GeoPandas.">
+  <style>
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f8fafc; color:#0f172a; line-height:1.6; }
+    main { max-width:980px; margin:0 auto; padding:32px 20px 56px; }
+    .tag { display:inline-block; background:#dbeafe; color:#1e40af; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px; }
+    .panel { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin:18px 0; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { padding:10px; border-bottom:1px solid #e2e8f0; text-align:left; }
+    thead th { background:#f1f5f9; }
+    pre { background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow-x:auto; font-size:13px; }
+    a { color:#1d4ed8; }
+  </style>
+</head>
+<body>
+<main>
+  <span class="tag">GeoParquet 1.1.0 · WKB + BBox Covering · CC BY 4.0</span>
+  <h1>Dubai Coastline &amp; Reclaimed Islands (GeoParquet 1.1)</h1>
+  <p>Cloud-native <strong>GeoParquet 1.1.0</strong> distribution of Dubai's satellite-derived annual coastline (1984–2026, 42 epochs from Landsat 5/7/8/9 &amp; Sentinel-2), coastal reclamation zones, and 16 named reclaimed islands. Published by <a href="https://taza.ae/open-data/dubai-coastline/">Taza Open Data</a>.</p>
+
+  <div class="panel">
+    <h2 style="margin-top:0;font-size:1.15rem;">Direct GeoParquet 1.1 Downloads</h2>
+    <table>
+      <thead>
+        <tr><th>File</th><th>Features</th><th>Geometry Type</th><th>Size (Zstd)</th><th>WGS 84 BBox</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="./data/dubai_coastline_1984_2026.parquet"><code>dubai_coastline_1984_2026.parquet</code></a></td><td>42</td><td>MultiLineString</td><td>6518.2 KB</td><td><code>[54.881506, 24.913485, 55.389909, 25.366669]</code></td></tr><tr><td><a href="./data/dubai_coastline_zones.parquet"><code>dubai_coastline_zones.parquet</code></a></td><td>11</td><td>Polygon</td><td>5.1 KB</td><td><code>[54.945, 24.966, 55.345, 25.362]</code></td></tr><tr><td><a href="./data/dubai_reclaimed_islands_2026.parquet"><code>dubai_reclaimed_islands_2026.parquet</code></a></td><td>16</td><td>MultiPolygon, Polygon</td><td>33.8 KB</td><td><code>[54.95222, 24.96984, 55.34504, 25.35952]</code></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;color:#475569;margin-bottom:0;">Metadata catalog: <a href="./data/catalog.json">catalog.json</a> · Original GeoJSON &amp; methodology: <a href="https://taza.ae/open-data/dubai-coastline/">taza.ae/open-data/dubai-coastline/</a> &amp; <a href="https://github.com/taza-ae/dubai-coastline">github.com/taza-ae/dubai-coastline</a>.</p>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0;font-size:1.15rem;">Query Directly over HTTPS with DuckDB Spatial</h2>
+    <pre><code>INSTALL spatial; LOAD spatial;
+INSTALL httpfs;  LOAD httpfs;
+
+SELECT name_en, name_ar, area_km2, first_year_seen
+FROM read_parquet('https://taza-ae.github.io/dubai-geoparquet/data/dubai_reclaimed_islands_2026.parquet')
+ORDER BY area_km2 DESC;
+
+SELECT year, source, scenes, resolution_m, ST_Length_Spheroid(geometry) AS length_m
+FROM read_parquet('https://taza-ae.github.io/dubai-geoparquet/data/dubai_coastline_1984_2026.parquet')
+ORDER BY year;</code></pre>
+  </div>
+
+  <p style="font-size:13px;color:#64748b;">Maintained by <a href="https://taza.ae/">Taza</a> (<a href="mailto:info@taza.ae">info@taza.ae</a>) · Repository: <a href="https://github.com/taza-ae/dubai-geoparquet">github.com/taza-ae/dubai-geoparquet</a> · CC BY 4.0.</p>
+</main>
+</body>
+</html>
