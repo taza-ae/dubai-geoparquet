@@ -1,7 +1,3 @@
-<p align="center">
-  <a href="https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-geoparquet&utm_content=readme-cover"><img src="img/cover.png" alt="taza.ae open geodata: Dubai's coastline and islands as GeoParquet. The Taza octopus stacks glass plates, each with a line of coast." width="100%"></a>
-</p>
-
 # Dubai's coastline and islands as GeoParquet
 
 The shorelines of [dubai-coastline](https://github.com/taza-ae/dubai-coastline) and the island outlines of
