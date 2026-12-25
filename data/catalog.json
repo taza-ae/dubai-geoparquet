@@ -1,12 +1,14 @@
 {
-  "spec": "GeoParquet 1.1.0",
-  "crs": "OGC:CRS84 (WGS 84 lon/lat)",
-  "source_portal": "https://taza.ae/open-data/dubai-coastline/",
-  "datasets": [
+  "about": "A plain list of the GeoParquet files of taza-ae/dubai-geoparquet. It is not a STAC catalogue.",
+  "format": "GeoParquet 1.1.0, WKB geometry, OGC:CRS84 (WGS 84, longitude then latitude), Zstandard compression",
+  "base_url": "https://taza-ae.github.io/dubai-geoparquet/data/",
+  "credit": "Source: Taza (https://taza.ae), dubai-geoparquet. Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data (2017-2026).",
+  "licence": "CC BY 4.0",
+  "files": [
     {
       "file": "dubai_coastline_1984_2026.parquet",
       "rows": 42,
-      "bytes": 6674662,
+      "bytes": 2646186,
       "geometry_types": [
         "MultiLineString"
       ],
@@ -16,12 +18,23 @@
         55.389909,
         25.366669
       ],
-      "geo_version": "1.1.0"
+      "columns": [
+        "year",
+        "source",
+        "scenes",
+        "resolution_m",
+        "method",
+        "credit",
+        "bbox",
+        "geometry"
+      ],
+      "source": "https://github.com/taza-ae/dubai-coastline/tree/main/coastline",
+      "what": "one shoreline per year"
     },
     {
       "file": "dubai_coastline_zones.parquet",
       "rows": 11,
-      "bytes": 5230,
+      "bytes": 5160,
       "geometry_types": [
         "Polygon"
       ],
@@ -31,23 +44,52 @@
         55.345,
         25.362
       ],
-      "geo_version": "1.1.0"
+      "columns": [
+        "zone",
+        "name",
+        "bbox",
+        "geometry"
+      ],
+      "source": "https://github.com/taza-ae/dubai-coastline/blob/main/zones.geojson",
+      "what": "the measurement zones of land_added.csv: hand-drawn frames around each project, not outlines of land"
     },
     {
       "file": "dubai_reclaimed_islands_2026.parquet",
       "rows": 16,
-      "bytes": 34605,
+      "bytes": 244234,
       "geometry_types": [
         "MultiPolygon",
         "Polygon"
       ],
       "bbox": [
-        54.95222,
-        24.96984,
-        55.34504,
-        25.35952
+        54.952218,
+        24.969844,
+        55.345049,
+        25.359546
       ],
-      "geo_version": "1.1.0"
+      "columns": [
+        "id",
+        "name_en",
+        "name_ar",
+        "year",
+        "area_km2",
+        "area_error_km2",
+        "what",
+        "resolution_m",
+        "kind",
+        "status",
+        "first_year_seen",
+        "mostly_there_year",
+        "area_landsat_km2",
+        "footprint_km2",
+        "parts_2026",
+        "taza_page",
+        "credit",
+        "bbox",
+        "geometry"
+      ],
+      "source": "https://github.com/taza-ae/dubai-islands/tree/main/data",
+      "what": "the outline of each island or reclaimed shore in 2026, with columns of islands.csv"
     }
   ]
 }
